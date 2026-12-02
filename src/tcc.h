@@ -675,6 +675,7 @@ typedef struct AttributeDef {
     int alias_target; /* token */
     int asm_label; /* associated asm label */
     char attr_mode; /* __attribute__((__mode__(...))) */
+    char new_section; /* section is new */
 } AttributeDef;
 
 /* inline functions */
@@ -934,6 +935,7 @@ struct TCCState {
     #define qrel s1->qrel
 
     addr_t tls_start, tls_end;
+    int seen_execstack;
 
 #ifdef TCC_TARGET_RISCV64
     struct pcrel_hi { addr_t addr, val; } **pcrel_hi_entries;
@@ -1064,6 +1066,9 @@ struct filespec {
 #define VT_VOLATILE    0x0200  /* volatile modifier */
 #define VT_VLA         0x0400  /* VLA type (also has VT_PTR and VT_ARRAY) */
 #define VT_LONG        0x0800  /* long type (also has VT_INT rsp. VT_LLONG) */
+
+#define VT_QUAL        (VT_CONSTANT | VT_VOLATILE)
+#define VT_ARRAY_MASK  (VT_ARRAY | VT_VLA)
 
 /* storage */
 #define VT_EXTERN  0x00001000  /* extern definition */
