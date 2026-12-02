@@ -9,6 +9,10 @@
  * without any warranty.
  */
 
+/* Modified for mc (ModC) by nightconcept; see git history.
+   Changes: Mach-O refuses thread-local variables (no TLV support yet).
+   Dates: 2026-12-02. */
+
 #ifdef TARGET_DEFS_ONLY
 
 // Number of registers available to allocator:
@@ -479,6 +483,11 @@ static void arm64_sym(int r, Sym *sym, addr_t addend)
         o(0xf9402e40 | r2); // ldr r2, [x18, #88]
         o(0x8b1e0c1e | r2 << 5); // add x30, r2, x30, lsl #3
         o(0xf94003c0 | r); // ldr xr, [x30]
+#elif defined TCC_TARGET_MACHO
+        /* mc fork change (2026-12-02): Mach-O uses dyld thread-local variable
+           descriptors, not ELF local-exec TLS; the ELF sequence below would
+           read a garbage address at run time. Refuse until TLV is supported. */
+        tcc_error("thread-local variables are not supported on macOS yet");
 #else
         o(0xd53bd040 | r); /* mrs xr, tpidr_el0 */
 #endif
