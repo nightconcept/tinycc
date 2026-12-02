@@ -17,6 +17,10 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later WITH GCC-exception-3.1
  * Copyright (C) 2012-2025 Free Software Foundation, Inc.
  */
+/* Modified for mc (ModC) by nightconcept; see git history. Changes: aarch64
+ * __atomic_compare_exchange_N picks its memory order from the success-order
+ * argument (w4): tcc passes the weak flag in w3, so strong CAS ran relaxed.
+ * Dates: 2026-12-02. */
 #ifdef __leading_underscore
 # define _(s) _##s
 #else
@@ -1671,7 +1675,7 @@ _(__atomic_store_8):
 _(__atomic_compare_exchange_1):
 #ifdef __TINYC__
         .int 0x12001c42
-        .int 0x35000143
+        .int 0x35000144
         .int 0x39400023
         .int 0x085f7c04
         .int 0x6b23009f
@@ -1693,7 +1697,7 @@ _(__atomic_compare_exchange_1):
         .int 0xd65f03c0
 #else
         and w2, w2, #0xff
-        cbnz    w3,  .L___atomic_compare_exchange_1_02c
+        cbnz    w4,  .L___atomic_compare_exchange_1_02c
         ldrb    w3, [x1]
 .L___atomic_compare_exchange_1_00c:
         ldxrb   w4, [x0]
@@ -1728,7 +1732,7 @@ _(__atomic_compare_exchange_1):
 _(__atomic_compare_exchange_2):
 #ifdef __TINYC__
         .int 0x12003c42
-        .int 0x35000143
+        .int 0x35000144
         .int 0x79400023
         .int 0x485f7c04
         .int 0x6b23209f
@@ -1750,7 +1754,7 @@ _(__atomic_compare_exchange_2):
         .int 0xd65f03c0
 #else
         and w2, w2, #0xffff
-        cbnz    w3,  .L___atomic_compare_exchange_2_02c
+        cbnz    w4,  .L___atomic_compare_exchange_2_02c
         ldrh    w3, [x1]
 .L___atomic_compare_exchange_2_00c:
         ldxrh   w4, [x0]
@@ -1784,7 +1788,7 @@ _(__atomic_compare_exchange_2):
         .type   _(__atomic_compare_exchange_4), %function
 _(__atomic_compare_exchange_4):
 #ifdef __TINYC__
-        .int 0x35000143
+        .int 0x35000144
         .int 0xb9400023
         .int 0x885f7c04
         .int 0x6b03009f
@@ -1805,7 +1809,7 @@ _(__atomic_compare_exchange_4):
         .int 0xb9000024
         .int 0xd65f03c0
 #else
-        cbnz    w3,  .L___atomic_compare_exchange_4_028
+        cbnz    w4,  .L___atomic_compare_exchange_4_028
         ldr w3, [x1]
 .L___atomic_compare_exchange_4_008:
         ldxr    w4, [x0]
@@ -1839,7 +1843,7 @@ _(__atomic_compare_exchange_4):
         .type   _(__atomic_compare_exchange_8), %function
 _(__atomic_compare_exchange_8):
 #ifdef __TINYC__
-        .int 0x35000143
+        .int 0x35000144
         .int 0xf9400023
         .int 0xc85f7c04
         .int 0xeb03009f
@@ -1860,7 +1864,7 @@ _(__atomic_compare_exchange_8):
         .int 0xf9000024
         .int 0xd65f03c0
 #else
-        cbnz    w3,  .L___atomic_compare_exchange_8_028
+        cbnz    w4,  .L___atomic_compare_exchange_8_028
         ldr x3, [x1]
 .L___atomic_compare_exchange_8_008:
         ldxr    x4, [x0]
