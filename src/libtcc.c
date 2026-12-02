@@ -19,8 +19,9 @@
  */
 
 /* Modified for mc (ModC) by nightconcept; see git history.
-   Changes: tcc_set_output_type() adds the macOS SDK paths before the object/preprocess early returns.
-   Dates: 2026-07-19. */
+   Changes: tcc_set_output_type() adds the macOS SDK paths before the object/preprocess early returns,
+   after tcc's own include paths.
+   Dates: 2026-07-19, 2026-12-02. */
 
 #ifndef ONE_SOURCE
 # define ONE_SOURCE 1
@@ -974,15 +975,17 @@ LIBTCCAPI int tcc_set_output_type(TCCState *s, int output_type)
 #endif
     s->output_type = output_type;
 
-#if defined TCC_TARGET_MACHO && defined TCC_IS_NATIVE
-    tcc_add_macos_sdkpath(s);
-#endif
-
     if (!s->nostdinc) {
         /* default include paths */
         /* -isystem paths have already been handled */
         tcc_add_sysinclude_path(s, CONFIG_TCC_SYSINCLUDEPATHS);
     }
+
+#if defined TCC_TARGET_MACHO && defined TCC_IS_NATIVE
+    /* After tcc's own {B}/include, so its headers (float.h, stdarg.h, ...)
+       win over the SDK's clang-specific copies. */
+    tcc_add_macos_sdkpath(s);
+#endif
 
     if (output_type == TCC_OUTPUT_PREPROCESS) {
         s->do_debug = 0;
