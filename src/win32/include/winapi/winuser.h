@@ -3,6 +3,10 @@
  * This file is part of the w64 mingw-runtime package.
  * No warranty is given; refer to the file DISCLAIMER within this package.
  */
+
+/* Modified for mc (ModC) by nightconcept; see git history.
+   Changes: define MAPVK_* and flatten MONITORINFOEXA/W to match mingw-w64.
+   Dates: 2026-08-04. */
 #ifndef _WINUSER_
 #define _WINUSER_
 

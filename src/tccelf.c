@@ -18,6 +18,10 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
+/* Modified for mc (ModC) by nightconcept; see git history.
+   Changes: always emit a non-executable PT_GNU_STACK program header.
+   Dates: 2026-12-02. */
+
 #include "tcc.h"
 
 /* Define this to get some debug output during relocation processing.  */

@@ -3,6 +3,10 @@
  * This file is part of the w64 mingw-runtime package.
  * No warranty is given; refer to the file DISCLAIMER within this package.
  */
+
+/* Modified for mc (ModC) by nightconcept; see git history.
+   Changes: declare HDROP and the DragQueryFile/DragAcceptFiles API.
+   Dates: 2026-08-04. */
 #ifndef _INC_SHELLAPI
 #define _INC_SHELLAPI
 

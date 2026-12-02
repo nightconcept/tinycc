@@ -1,6 +1,10 @@
 #
 # Tiny C Compiler Makefile - tests
 #
+# Modified for mc (ModC) by nightconcept; see git history.
+# Changes: VPATH adjusted when the tree moved under src/.
+# Dates: 2026-07-19.
+#
 
 TOP = ..
 include $(TOP)/Makefile

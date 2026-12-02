@@ -3,6 +3,10 @@
  * This file is part of the w64 mingw-runtime package.
  * No warranty is given; refer to the file DISCLAIMER within this package.
  */
+
+/* Modified for mc (ModC) by nightconcept; see git history.
+   Changes: define the _WIN32_WINNT_* version constants.
+   Dates: 2026-08-04. */
 #ifndef _WINNT_
 #define _WINNT_
 

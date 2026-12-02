@@ -18,6 +18,10 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
+/* Modified for mc (ModC) by nightconcept; see git history.
+   Changes: main() can be renamed with -DTCC_MAIN=<name> so tcc can be linked into another program.
+   Dates: 2026-07-19. */
+
 #ifndef ONE_SOURCE
 # define ONE_SOURCE 1
 #endif

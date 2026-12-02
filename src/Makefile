@@ -2,6 +2,10 @@
 #
 # Tiny C Compiler Makefile
 #
+# Modified for mc (ModC) by nightconcept; see git history.
+# Changes: add ztcc build targets and use $(TOPSRC)/tcc.c in coverage/sanitizer targets.
+# Dates: 2026-07-19 to 2026-07-22.
+#
 
 ifndef TOP
  TOP = .

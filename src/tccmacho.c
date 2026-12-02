@@ -15,6 +15,10 @@
  * License along with this library; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
+
+/* Modified for mc (ModC) by nightconcept; see git history.
+   Changes: tcc_add_macos_sdkpath() finds the SDK via $SDKROOT or xcrun and adds its include and lib paths.
+   Dates: 2026-07-19. */
 #include "tcc.h"
 
 /* In order to make life easy for us we are generating Mach-O files which

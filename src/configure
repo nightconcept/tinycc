@@ -1,6 +1,11 @@
 #!/bin/sh
 #
 # tcc configure script (c) 2003 Fabrice Bellard
+#
+# Modified for mc (ModC) by nightconcept; see git history.
+# Changes: on macOS, only auto-detect cc when --cc/CC was not given.
+# Dates: 2026-07-19.
+#
 
 # set temporary file name
 # if test ! -z "$TMPDIR" ; then

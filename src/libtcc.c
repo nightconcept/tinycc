@@ -18,6 +18,10 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
+/* Modified for mc (ModC) by nightconcept; see git history.
+   Changes: tcc_set_output_type() adds the macOS SDK paths before the object/preprocess early returns.
+   Dates: 2026-07-19. */
+
 #ifndef ONE_SOURCE
 # define ONE_SOURCE 1
 #endif

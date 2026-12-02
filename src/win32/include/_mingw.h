@@ -15,6 +15,10 @@
  *
  */
 
+/* Modified for mc (ModC) by nightconcept; see git history.
+   Changes: define __LONG32 and __MSABI_LONG() like mingw-w64.
+   Dates: 2026-08-04. */
+
 #ifndef __MINGW_H
 #define __MINGW_H
 
