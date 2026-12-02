@@ -2471,6 +2471,10 @@ static int layout_sections(TCCState *s1, int *sec_order, struct dyn_inf *d)
         ++phnum;
     if (eh_frame_hdr_section)
         ++phnum;
+    /* mc fork change (2026-12-02): always emit PT_GNU_STACK (non-executable).
+       Without it, glibc >= 2.41 refuses to dlopen/load a shared object
+       ("cannot enable executable stack as shared object requires"). */
+    ++phnum;
     d->phnum = phnum;
     d->phdr = tcc_mallocz(phnum * sizeof(ElfW(Phdr)));
 
@@ -2591,6 +2595,7 @@ static int layout_sections(TCCState *s1, int *sec_order, struct dyn_inf *d)
         fill_phdr(++ph, PT_DYNAMIC, d->dynamic)->p_flags |= PF_W;
     if (eh_frame_hdr_section)
         fill_phdr(++ph, PT_GNU_EH_FRAME, eh_frame_hdr_section);
+    fill_phdr(++ph, PT_GNU_STACK, NULL)->p_flags = PF_R | PF_W;
     if (d->interp)
         fill_phdr(&d->phdr[1], PT_INTERP, d->interp);
     if (phfill) {
