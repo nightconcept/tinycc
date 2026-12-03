@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT OR Apache-2.0
 """Generate a batch of syntactically varied but small C source files used as
 a build-time stress test (compile ~N files, measure batch + per-file time and
 peak memory for each compiler under test).

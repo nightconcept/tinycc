@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT OR Apache-2.0
 """Run ztcc CLI/toolchain tests (not upstream compilation correctness)."""
 import os
 import platform

@@ -42,4 +42,10 @@ just gate            # gate-fast + build + full test suite (pre-push)
 
 ## License
 
-The ztcc project is licensed under the [`LGPL-2.1 LICENSE`](LICENSE).
+TinyCC itself (everything under `src/`) is licensed under the
+[`LGPL-2.1 LICENSE`](LICENSE), with the per-file exceptions upstream states.
+
+The files this fork adds around it (`ztcc.zig`, `scripts/*.py`, `bench/**`,
+`justfile`, CI and tool configuration) are original build glue, licensed
+under either of [`MIT`](LICENSE-MIT) or [`Apache-2.0`](LICENSE-APACHE) at
+your option, like mc; each carries an SPDX header where the format allows.

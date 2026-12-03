@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT OR Apache-2.0
 """Configure and build ztcc into build/.
 
 Windows has no `make`, so it drives zig/build-tcc.bat directly; POSIX

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /* Sieve of Eratosthenes, repeated -- array-heavy integer workload. */
 #include <stdio.h>
 

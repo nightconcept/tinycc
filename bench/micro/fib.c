@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /* Recursive Fibonacci -- exercises deep call/recursion overhead. */
 #include <stdio.h>
 

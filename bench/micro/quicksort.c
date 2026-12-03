@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /* Quicksort over a large int array, repeated -- recursion + memory traffic. */
 #include <stdio.h>
 

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /* Mandelbrot set escape-time computation -- nested loops, floating point. */
 #include <stdio.h>
 

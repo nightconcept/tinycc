@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
 """Shared constants and helpers for the ztcc dev scripts."""
 import os
 import subprocess

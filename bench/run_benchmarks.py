@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT OR Apache-2.0
 """End-to-end benchmark runner comparing the MIR/c2mir backend (this clone)
 against the current TinyCC backend (main repo), with gcc/clang as an
 optional native-compile reference ceiling.
